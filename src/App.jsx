@@ -5,7 +5,7 @@ function App() {
 
   return (
     <main>
-    <h1>Mit videobibliotek</h1>
+    <h1>Mine gemte videoer</h1>
     <div className={styles.videoGrid}>
     <VideoCard
     title="It's Not Them, It's YOU (Sorry...)" 
