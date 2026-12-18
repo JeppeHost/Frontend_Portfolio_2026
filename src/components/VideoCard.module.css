@@ -1,20 +1,24 @@
 .videoCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-
-  width: 300px;
-  padding: 20px;
-  border: 1px solid #888;
+  overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: 12px;
+  background: var(--surface);
 }
 
-.videoCard h2,
-.videoCard p {
-  margin: 0;
-}
-
-.videoCard img {
+.thumbnail {
+  display: block;
   width: 100%;
-  border-radius: 6px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #e2e8f2;
 }
+
+.details {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  overflow-wrap: anywhere;
+}
+
+.details h2 { font-size: 1rem; line-height: 1.35; }
+.details p { color: var(--muted); font-size: 0.875rem; }

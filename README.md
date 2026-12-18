@@ -1,16 +1,26 @@
-# React + Vite
+# Mine gemte videoer
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend til SP-3 Frontend Portfolio. Du kan logge ind, gemme YouTube-videoer og søge efter titler i din egen videoliste. Java-backenden henter videoens titel, kanal og thumbnail fra YouTube og gemmer videoen på din bruger i PostgreSQL.
 
-Currently, two official plugins are available:
+[Åbn appen på videos.jeppehost.dk](https://videos.jeppehost.dk/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Kør lokalt
 
-## React Compiler
+Brug Node.js 22.12 eller nyere i 22-serien, og start Java-backenden, så den lytter på port 7070. Kør derefter følgende fra frontendmappen:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Åbn adressen, Vite viser i terminalen. Brug en konto fra den lokale database. Konti og gemte videoer på dropletten ligger i en separat database.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`npm run build` bygger produktionsfilerne i `dist/`. `npm run lint` kører Oxlint.
+
+## Kode og deployment
+
+- React Router håndterer login og videosiden. Backend validerer JWT, før den læser eller gemmer videoer for den indloggede bruger.
+- CSS Modules bruges til layout, formularer og videokort.
+- Ved push til `main` bygger [GitHub Actions](.github/workflows/publish-frontend.yml) Docker-imaget til Linux amd64 og udgiver det på Docker Hub. Adgangstokenet ligger i GitHub Actions som `DOCKERHUB_TOKEN`.
+- [Compose-filen](portfolio-frontend.compose.yml) viser frontendens opsætning på dropletten. Nginx serverer den byggede React-app. Watchtower følger frontend-containeren og henter opdaterede images.
+- Caddy håndterer HTTPS og sender sidekald til frontend-containeren. Login og gemte videoer går til Java-backenden via `/api/v1` på samme domæne.

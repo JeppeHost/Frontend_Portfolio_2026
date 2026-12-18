@@ -1,3 +1,4 @@
+import styles from "./Login.module.css";
 import { useState } from "react";
 import { API_BASE } from "../api";
 
@@ -45,19 +46,24 @@ function Login({ onLogin }){
     
 
     return (
-        <>
-         <form onSubmit={handleLogin}>
-                    <label htmlFor="username">Username</label>
-                    <input id="username" name="username" type="text" placeholder="Indtast brugernavn" value={username} onChange={(event) => setUsername(event.target.value)}/>
-                    
+        <form className={styles.form} onSubmit={handleLogin}>
+            <h2>Log ind</h2>
 
-                    <label htmlFor="password">Password</label>
-                    <input id="password" name="password" type="password" placeholder="Indtast password" value={password} onChange={(event) => setPassword(event.target.value)}/>
-                    <p>{error}</p>
-                    <button type="submit">Log ind</button>
-                </form>
-        </>
+            <div className={styles.field}>
+                <label htmlFor="username">Brugernavn</label>
+                <input id="username" name="username" type="text" autoComplete="username"
+                    value={username} onChange={(event) => setUsername(event.target.value)} />
+            </div>
 
+            <div className={styles.field}>
+                <label htmlFor="password">Adgangskode</label>
+                <input id="password" name="password" type="password" autoComplete="current-password"
+                    value={password} onChange={(event) => setPassword(event.target.value)} />
+            </div>
+
+            {error && <p role="alert">{error}</p>}
+            <button type="submit">Log ind</button>
+        </form>
     );
 };
 

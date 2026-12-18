@@ -107,8 +107,15 @@ useEffect(() => {
 const filteredVideos = videos.filter((video) => video.title.toLowerCase().includes(search.trim().toLowerCase()));
 
   return (
-  <main>
-    <h1>Mine gemte videoer</h1>
+  <main className={styles.page}>
+    <header className={styles.header}>
+      <h1>Mine gemte videoer</h1>
+      {token && (
+        <button className={styles.logout} onClick={() => setToken(null)}>
+          Log ud
+        </button>
+      )}
+    </header>
 
     <Routes>
       <Route
@@ -129,27 +136,24 @@ const filteredVideos = videos.filter((video) => video.title.toLowerCase().includ
         path="/videos"
         element={
           token ? (
-            <>
-            <button onClick={() => setToken(null)}>
-              Log ud
-              </button>
+            <section className={styles.library} aria-label="Gemte videoer">
               <AddVideoForm onAddVideo={handleAddVideo} />
-              
-              <input className={styles.searchInput}
-              type="search"
-              aria-label="Søg i dine gemte videoer"
-              placeholder="Søg efter en videotitel..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)} />
 
+              <input
+                className={styles.searchInput}
+                type="search"
+                aria-label="Søg i dine gemte videoer"
+                placeholder="Søg efter titel"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
 
-            {isLoading && <p>Henter videoer…</p>}
+              {isLoading && <p role="status">Henter videoer…</p>}
+              {error && <p role="alert">{error}</p>}
 
-            {error && <p role="alert">{error}</p>}
-
-            {!isLoading && videos.length > 0 && filteredVideos.length === 0 && (
-  <p>Ingen videoer matcher din søgning.</p>
-            )}  
+              {!isLoading && videos.length > 0 && filteredVideos.length === 0 && (
+                <p>Ingen videoer matcher din søgning.</p>
+              )}
               <div className={styles.videoGrid}>
                 {filteredVideos.map((video) => (
                   <VideoCard
@@ -160,7 +164,7 @@ const filteredVideos = videos.filter((video) => video.title.toLowerCase().includ
                   />
                 ))}
               </div>
-            </>
+            </section>
           ) : (
             <Navigate to="/login" replace />
           )

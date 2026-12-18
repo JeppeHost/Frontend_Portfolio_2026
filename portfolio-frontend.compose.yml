@@ -1,0 +1,20 @@
+services:
+  portfolio-video-frontend:
+    image: jeppehost/portfolio-video-frontend:latest
+    container_name: portfolio-video-frontend
+    restart: unless-stopped
+    networks:
+      - frontend
+
+  portfolio-watchtower:
+    image: containrrr/watchtower:latest
+    restart: unless-stopped
+    environment:
+      DOCKER_API_VERSION: "1.40"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: ["--interval", "60", "portfolio-video-frontend"]
+
+networks:
+  frontend:
+    external: true
